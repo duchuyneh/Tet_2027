@@ -1,1 +1,18 @@
 
+{
+  "name": "Về Quê Đón Tết 2027",
+  "short_name": "Đếm Tết",
+  "start_url": "/Tet_2027/",
+  "scope": "/Tet_2027/",
+  "display": "standalone",
+  "background_color": "#260509",
+  "theme_color": "#260509",
+  "icons": [
+    {
+      "src": "1798247426181.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
