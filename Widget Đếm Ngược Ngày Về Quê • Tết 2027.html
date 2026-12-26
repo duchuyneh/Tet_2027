@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Về Quê Đón Tết · Đếm Ngược Tết Đinh Mùi 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --accent: #fbbf24;
+            --accent-2: #f97316;
+            --card-bg: rgba(24, 7, 10, 0.44);
+            --card-border: rgba(254, 240, 138, 0.30);
+            --bg-gradient: radial-gradient(circle at 22% 18%, #991b1b 0%, #4c0519 48%, #1c050a 100%);
+        }
+
+        /* 6 Chủ đề màu Tết */
+        body[data-theme="son_mai"] {
+            --accent: #fbbf24; --accent-2: #ef4444;
+            --card-bg: rgba(48, 8, 12, 0.46); --card-border: rgba(253, 224, 71, 0.34);
+            --bg-gradient: radial-gradient(circle at 20% 20%, #b91c1c 0%, #7f1d1d 42%, #2a0408 100%);
+        }
+        body[data-theme="vang_mai"] {
+            --accent: #fde047; --accent-2: #f59e0b;
+            --card-bg: rgba(42, 24, 6, 0.48); --card-border: rgba(253, 224, 71, 0.4);
+            --bg-gradient: linear-gradient(135deg, #78350f 0%, #b45309 42%, #451a03 100%);
+        }
+        body[data-theme="hong_dao"] {
+            --accent: #fbcfe8; --accent-2: #fb7185;
+            --card-bg: rgba(58, 14, 34, 0.45); --card-border: rgba(251, 207, 232, 0.36);
+            --bg-gradient: linear-gradient(145deg, #9d174d 0%, #be185d 36%, #4c0519 100%);
+        }
+        body[data-theme="giao_thua"] {
+            --accent: #fde047; --accent-2: #fb923c;
+            --card-bg: rgba(15, 23, 42, 0.52); --card-border: rgba(253, 224, 71, 0.3);
+            --bg-gradient: radial-gradient(circle at 50% 15%, #3b0764 0%, #0f172a 56%, #020617 100%);
+        }
+        body[data-theme="ngoc_luc_bao"] {
+            --accent: #fde68a; --accent-2: #34d399;
+            --card-bg: rgba(6, 44, 34, 0.5); --card-border: rgba(167, 243, 208, 0.32);
+            --bg-gradient: linear-gradient(140deg, #065f46 0%, #064e3b 48%, #022c22 100%);
+        }
+        body[data-theme="ruou_vang"] {
+            --accent: #fcd34d; --accent-2: #e11d48;
+            --card-bg: rgba(36, 6, 18, 0.54); --card-border: rgba(252, 211, 77, 0.3);
+            --bg-gradient: radial-gradient(circle at 80% 20%, #881337 0%, #4c0519 52%, #18030a 100%);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            background: #1a0408;
+            color: #fff;
+        }
+
+        button, a, input, select, textarea {
+            touch-action: manipulation;
+        }
+
+        /* =========================================================
+           1. ALWAYS-VISIBLE FLOATING TOP-RIGHT TOOLBAR (z-index: 9999)
+        ========================================================== */
+        #floatingToolbar {
+            position: fixed;
+            top: max(12px, env(safe-area-inset-top));
+            right: 12px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px;
+            border-radius: 9999px;
+            background: rgba(18, 6, 10, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(254, 240, 138, 0.36);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .tb-icon-btn {
+            min-width: 38px;
+            min-height: 38px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fef3c7;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+        .tb-icon-btn:active { transform: scale(0.92); }
+        .tb-icon-btn.active {
+            background: rgba(251, 191, 36, 0.28);
+            border-color: rgba(253, 224, 71, 0.65);
+        }
+
+        #btnOpenSettings {
+            min-height: 38px;
+            padding: 0 14px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #3b0707;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            border: 1px solid rgba(255, 251, 235, 0.9);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42);
+            cursor: pointer;
+            transition: transform 0.18s ease;
+        }
+        #btnOpenSettings:active { transform: scale(0.94); }
+
+        /* =========================================================
+           2. ANIMATED BACKGROUND PRESETS & CUSTOM MEDIA
+        ========================================================== */
+        #bgBaseLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: var(--bg-gradient);
+            background-size: 200% 200%;
+            animation: skyShift 18s ease-in-out infinite alternate;
+            transition: background 0.5s ease;
+        }
+
+        .bg-velvet_red { background: radial-gradient(circle at 20% 20%, #991b1b 0%, #4c0519 48%, #1c050a 100%) !important; }
+        .bg-lantern_night { background: radial-gradient(circle at 80% 18%, #b91c1c 0%, #7c2d12 44%, #2a060a 86%) !important; }
+        .bg-peach_sunrise { background: linear-gradient(145deg, #881337 0%, #be185d 36%, #ea580c 72%, #f59e0b 100%) !important; }
+        .bg-midnight_fw { background: radial-gradient(circle at 50% 0%, #3b0764 0%, #0f172a 55%, #020617 100%) !important; }
+        .bg-royal_lacquer { background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 52%, #18030a 100%) !important; }
+        .bg-golden_silk { background: linear-gradient(135deg, #92400e 0%, #b45309 42%, #451a03 90%) !important; }
+
+        @keyframes skyShift {
+            0% { background-position: 0% 20%; }
+            50% { background-position: 100% 60%; }
+            100% { background-position: 20% 100%; }
+        }
+
+        #customMediaLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        #customMediaImg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: none;
+        }
+        .ken-burns {
+            animation: kenBurnsAnim 22s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        @keyframes kenBurnsAnim {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            100% { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+        }
+
+        /* =========================================================
+           3. GLASS CARDS, DIGITS & LANTERNS
+        ========================================================== */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .digit-box {
+            background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid rgba(254, 240, 138, 0.24);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px rgba(0,0,0,0.2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .digit-pop {
+            animation: digitPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes digitPop {
+            0% { transform: translateY(-7px) scale(0.92); opacity: 0.35; }
+            60% { transform: translateY(2px) scale(1.04); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .lantern-sway {
+            transform-origin: top center;
+            animation: lanternPendulum 4.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.5));
+        }
+        @keyframes lanternPendulum {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .spotify-gold-frame {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(253, 224, 71, 0.38);
+            background: rgba(12, 12, 14, 0.92);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+        }
+
+        body.widget-mode .widget-hide {
+            display: none !important;
+        }
+        body.widget-mode.hide-spotify-in-widget #musicCardSection {
+            display: none !important;
+        }
+
+        .glass-drawer {
+            background: rgba(18, 6, 10, 0.96);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border-color: rgba(251, 191, 36, 0.28);
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.32); border-radius: 99px; }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.22);
+            height: 6px;
+            border-radius: 99px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fbbf24;
+            border: 2px solid #fff;
+            cursor: pointer;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body data-theme="son_mai" class="select-none relative">
+
+    <!-- LỚP 1: Nền động CSS -->
+    <div id="bgBaseLayer" class="bg-velvet_red"></div>
+
+    <!-- LỚP 2: Ảnh / GIF động cá nhân -->
+    <div id="customMediaLayer">
+        <img id="customMediaImg" alt="Ảnh nền Tết cá nhân">
+    </div>
+
+    <!-- LỚP 3: Lớp phủ tối -->
+    <div id="overlayTintLayer" class="fixed inset-0 z-[2] pointer-events-none transition-colors duration-300" style="background: rgba(0,0,0,0.28);"></div>
+
+    <!-- LỚP 4: Canvas 60fps (Hoa đào/mai rơi, Pháo hoa, Đèn trời, Chim én & bụi vàng) -->
+    <canvas id="fxCanvas" class="fixed inset-0 z-[3] pointer-events-none"></canvas>
+
+    <!-- LỚP 5: Đèn lồng đỏ đung đưa (nằm gọn phía trên bên trái, không che thẻ chính) -->
+    <div id="lanternDecor" class="fixed inset-x-0 top-0 z-[4] pointer-events-none">
+        <div class="absolute top-0 left-3 sm:left-8 lantern-sway">
+            <svg width="34" height="66" viewBox="0 0 60 110" fill="none">
+                <line x1="30" y1="0" x2="30" y2="18" stroke="#fbbf24" stroke-width="2.5"/>
+                <rect x="20" y="16" width="20" height="7" rx="3" fill="#f59e0b"/>
+                <ellipse cx="30" cy="46" rx="22" ry="25" fill="#dc2626" stroke="#fbbf24" stroke-width="2"/>
+                <ellipse cx="30" cy="46" rx="11" ry="24" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.65"/>
+                <rect x="20" y="69" width="20" height="7" rx="3" fill="#f59e0b"/>
+                <line x1="30" y1="76" x2="30" y2="104" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. ALWAYS-VISIBLE FLOATING TOP-RIGHT TOOLBAR (z-index: 9999)
+    ========================================================== -->
+    <div id="floatingToolbar">
+        <button id="btnToggleMusicPanel" title="Bật / Tắt khung nhạc Spotify" class="tb-icon-btn active" aria-label="Bật tắt khung nhạc">🎵</button>
+        <button id="btnToggleWidgetMode" title="Chế độ Widget gọn" class="tb-icon-btn" aria-label="Chế độ Widget">📌</button>
+        <button id="btnOpenSettings" aria-label="Mở bảng Tùy chỉnh">
+            <span>⚙️</span>
+            <span>Tùy chỉnh</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         2. NỘI DUNG CHÍNH: MỞ LÊN HIỂN THỊ NGAY, KHÔNG CÒN MÀN CHỜ
+    ========================================================== -->
+    <main class="relative z-10 min-h-screen min-h-[100dvh] w-full max-w-lg mx-auto px-4 pt-20 sm:pt-24 pb-10 flex flex-col items-center justify-center gap-4">
+
+        <!-- THẺ ĐẾM NGƯỢC -->
+        <section id="countdownCard" class="glass-card w-full rounded-3xl p-5 sm:p-7 text-center">
+            <div class="widget-hide inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-amber-300/30 text-[11px] font-semibold text-amber-200 mb-2.5">
+                <span>🗓️</span>
+                <span id="targetDateBadge">00:00 06/02/2027</span>
+            </div>
+
+            <h1 id="displayTitle" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-amber-50 drop-shadow leading-tight">
+                Về Quê Đón Tết
+            </h1>
+            <p id="displaySubtitle" class="widget-hide text-xs sm:text-sm text-amber-100/85 mt-1 mb-5">
+                Tết Đinh Mùi 2027 · Về nhà là có Tết
+            </p>
+
+            <!-- Layout 1: Grid 4 ô -->
+            <div id="layoutGrid" class="grid grid-cols-4 gap-2 sm:gap-3 mt-4 mb-4">
+                <div class="digit-box rounded-2xl py-3 sm:py-4 px-1 flex flex-col items-center">
+                    <span id="daysVal" class="text-2xl sm:text-4xl font-extrabold leading-none text-amber-100">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-white/75 mt-1.5 font-semibold">Ngày</span>
+                </div>
+                <div class="digit-box rounded-2xl py-3 sm:py-4 px-1 flex flex-col items-center">
+                    <span id="hoursVal" class="text-2xl sm:text-4xl font-extrabold leading-none text-amber-100">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-white/75 mt-1.5 font-semibold">Giờ</span>
+                </div>
+                <div class="digit-box rounded-2xl py-3 sm:py-4 px-1 flex flex-col items-center">
+                    <span id="minutesVal" class="text-2xl sm:text-4xl font-extrabold leading-none text-amber-100">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-white/75 mt-1.5 font-semibold">Phút</span>
+                </div>
+                <div id="secondsBox" class="digit-box rounded-2xl py-3 sm:py-4 px-1 flex flex-col items-center">
+                    <span id="secondsVal" class="text-2xl sm:text-4xl font-extrabold leading-none text-amber-300">00</span>
+                    <span class="text-[10px] uppercase tracking-wider text-white/75 mt-1.5 font-semibold">Giây</span>
+                </div>
+            </div>
+
+            <!-- Layout 2: Minimal -->
+            <div id="layoutMinimal" class="hidden py-2 mb-4 flex flex-col items-center">
+                <div class="flex items-baseline gap-2">
+                    <span id="minDaysVal" class="text-6xl sm:text-7xl font-extrabold text-amber-200 leading-none">0</span>
+                    <span class="text-lg font-bold text-amber-100">ngày</span>
+                </div>
+                <div id="minHMSVal" class="mt-2 text-sm font-semibold text-white/85 tracking-widest tabular-nums">00 : 00 : 00</div>
+            </div>
+
+            <!-- Layout 3: SVG Ring -->
+            <div id="layoutRing" class="hidden mb-4 flex flex-col items-center">
+                <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="10"/>
+                        <circle id="ringCircle" cx="100" cy="100" r="88" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="552.92" class="transition-all duration-700"/>
+                        <defs>
+                            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="ringDaysVal" class="text-4xl font-extrabold text-amber-100 leading-none">0</span>
+                        <span class="text-[10px] uppercase tracking-widest text-amber-200 font-semibold mt-1">Ngày nữa</span>
+                        <span id="ringHMSVal" class="text-[11px] text-white/80 mt-1.5 tabular-nums">00g 00p 00s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chúc mừng về 0 -->
+            <div id="celebrationBox" class="hidden py-4 px-3 rounded-2xl bg-amber-400/20 border border-amber-300/50 mb-3">
+                <div class="text-4xl mb-1.5">🎆🏡🧧</div>
+                <h2 class="font-display text-xl font-bold text-amber-100">Chúc Mừng! Đã đến ngày về quê đón Tết!</h2>
+                <p id="celebrationMsg" class="text-xs text-white/90 mt-1">Chúc năm mới Đinh Mùi 2027 vạn sự như ý, bình an sum vầy!</p>
+            </div>
+
+            <!-- Thanh tiến độ -->
+            <div id="progressSection" class="widget-hide w-full text-left">
+                <div class="flex justify-between text-[11px] font-medium text-white/80 mb-1.5">
+                    <span>Hành trình về nhà</span>
+                    <span id="progressPercent" class="font-bold text-amber-200">0%</span>
+                </div>
+                <div class="w-full h-2 bg-black/30 rounded-full overflow-hidden p-0.5 border border-white/10">
+                    <div id="progressBar" class="h-full rounded-full transition-all duration-700" style="width: 0%; background: linear-gradient(90deg, #fde047, #f59e0b, #fb7185);"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THẺ PHÁT NHẠC CHÍNH (SPOTIFY EMBED / MP3 / YOUTUBE / APP LINKS) -->
+        <section id="musicCardSection" class="glass-card w-full rounded-3xl p-4 sm:p-5 transition-all duration-300">
+
+            <!-- CHẾ ĐỘ 1: SPOTIFY EMBED (MẶC ĐỊNH) -->
+            <div id="spotifyModePanel">
+                <!-- Khi CHƯA có link Spotify -->
+                <div id="spotifyEmptyState" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-[#1DB954]/25 border border-[#1DB954]/50 flex items-center justify-center text-sm">🎧</span>
+                        <div class="text-left">
+                            <h3 class="text-sm font-extrabold text-amber-100 leading-tight">Nhúng Playlist Spotify của bạn</h3>
+                            <p class="text-[11px] text-white/65">Tự dán link playlist hoặc bài hát Tết yêu thích</p>
+                        </div>
+                    </div>
+
+                    <input id="quickSpotifyInput" type="text" placeholder="Dán link playlist / bài hát Spotify vào đây..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-white/20 focus:border-[#1DB954] focus:outline-none text-xs text-white placeholder-white/45">
+                    <div id="quickSpotifyError" class="hidden text-[11px] text-rose-300 font-medium text-left"></div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btnPasteSpotify" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-amber-100 active:scale-95 transition">
+                            📋 Dán từ bộ nhớ tạm
+                        </button>
+                        <button id="btnEmbedSpotifyQuick" class="py-2.5 px-3 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-black text-xs font-extrabold active:scale-95 transition shadow-lg">
+                            ▶ Nhúng ngay
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <a id="emptyOpenSpotifyApp" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-[#1DB954]/20 hover:bg-[#1DB954]/30 border border-[#1DB954]/45 text-[#86efac] text-[11px] font-bold flex items-center justify-center gap-1">
+                            ↗ Mở app Spotify
+                        </a>
+                        <a id="emptyOpenNCT" href="https://www.nhaccuatui.com/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold flex items-center justify-center gap-1">
+                            ↗ Mở NhacCuaTui
+                        </a>
+                    </div>
+
+                    <p class="widget-hide text-[11px] text-white/60 leading-relaxed text-left">
+                        Trên Spotify → mở playlist → <strong>Chia sẻ</strong> → <strong>Sao chép liên kết</strong>. Khung nhúng hoạt động ổn định nhất qua link <code>https://</code> (Netlify Drop / GitHub Pages).
+                    </p>
+                </div>
+
+                <!-- Khi ĐÃ có link Spotify -->
+                <div id="spotifyLoadedState" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#1DB954] shrink-0"></span>
+                            <span id="spotifyNowLabel" class="text-xs font-bold text-amber-100 truncate">Playlist Tết (playlist)</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button id="btnShuffleSpotify" class="hidden px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold active:scale-95">🎲 Đổi list</button>
+                            <button id="btnEditSpotifyQuick" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/90 text-[11px] font-semibold">✏️ Đổi link</button>
+                        </div>
+                    </div>
+
+                    <div id="spotifyFrameContainer" class="spotify-gold-frame"></div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <a id="linkOpenSpotifyApp" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-[#1DB954]/20 hover:bg-[#1DB954]/30 border border-[#1DB954]/45 text-[#86efac] text-[11px] font-bold flex items-center justify-center gap-1">
+                            ↗ Mở app Spotify
+                        </a>
+                        <a id="linkOpenNCT" href="https://www.nhaccuatui.com/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold flex items-center justify-center gap-1">
+                            ↗ Mở NhacCuaTui
+                        </a>
+                    </div>
+
+                    <p class="widget-hide text-[10.5px] text-white/55 text-center leading-snug">
+                        Chạm trực tiếp nút <strong>Play</strong> trên khung Spotify để phát nhạc. Hosting qua <code>https://</code> giúp khung Spotify ổn định hơn <code>file:///</code>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: CHỈ NÚT MỞ APP -->
+            <div id="appLinksModePanel" class="hidden space-y-2.5 text-center">
+                <div class="text-xs font-bold text-amber-200">Mở nhanh app nhạc trên máy</div>
+                <div class="grid grid-cols-2 gap-2">
+                    <a id="appOnlySpotify" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-[#1DB954] text-black font-extrabold text-xs">↗ Spotify</a>
+                    <a id="appOnlyNCT" href="https://www.nhaccuatui.com/" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-sky-500 text-white font-extrabold text-xs">↗ NhacCuaTui</a>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 3: MP3 TRONG MÁY (OFFLINE - INDEXEDDB) -->
+            <div id="mp3ModePanel" class="hidden space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div id="mp3TrackName" class="text-xs font-bold text-amber-100 truncate">Chưa chọn tệp MP3</div>
+                        <div id="mp3Status" class="text-[10.5px] text-white/60">Lưu offline trong IndexedDB</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button id="btnMp3Play" class="w-9 h-9 rounded-full bg-amber-400 text-red-950 font-extrabold text-xs flex items-center justify-center">▶</button>
+                        <button id="btnMp3Next" class="px-2.5 h-9 rounded-full bg-white/10 text-amber-200 text-xs font-bold">Next</button>
+                    </div>
+                </div>
+                <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                    <div id="mp3Progress" class="h-full bg-gradient-to-r from-amber-300 to-rose-400" style="width:0%"></div>
+                </div>
+                <audio id="localAudioEl" class="hidden"></audio>
+            </div>
+
+            <!-- CHẾ ĐỘ 4: YOUTUBE DỰ PHÒNG -->
+            <div id="youtubeModePanel" class="hidden space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-100">YouTube (Dự phòng)</span>
+                </div>
+                <div id="ytFallbackMount" class="w-full rounded-xl overflow-hidden bg-black/50 border border-white/15 aspect-video flex items-center justify-center text-xs text-white/55">
+                    Thêm link YouTube trong ⚙️ Tùy chỉnh → Nhạc
+                </div>
+            </div>
+        </section>
+
+        <p class="widget-hide text-[11px] text-white/45 text-center">
+            Nhấn <strong>⚙️ Tùy chỉnh</strong> ở góc phải để đổi ảnh động, màu sắc hoặc xuất <code>index.html</code>
+        </p>
+    </main>
+
+    <!-- Backdrop & Drawer Tùy chỉnh 4 Tab -->
+    <div id="drawerBackdrop" class="fixed inset-0 z-[9995] bg-black/65 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <aside id="settingsDrawer" class="glass-drawer fixed bottom-0 left-0 right-0 md:top-0 md:left-auto md:bottom-0 md:w-full md:max-w-md z-[10000] max-h-[88vh] md:max-h-full rounded-t-3xl md:rounded-none border-t md:border-t-0 md:border-l transform translate-y-full md:translate-y-0 md:translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div>
+                <h2 class="text-base font-extrabold text-amber-200">⚙️ Tùy chỉnh Widget Tết 2027</h2>
+                <p class="text-[11px] text-white/60">Tự động lưu trên trình duyệt</p>
+            </div>
+            <button id="btnCloseSettings" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <!-- 4 Tabs -->
+        <div class="grid grid-cols-4 gap-1 p-2 border-b border-white/10 bg-black/25">
+            <button data-tab="event" class="s-tab-btn py-2 rounded-xl text-[10.5px] font-bold bg-amber-400 text-red-950">Nội dung</button>
+            <button data-tab="visuals" class="s-tab-btn py-2 rounded-xl text-[10.5px] font-bold text-white/75">Giao diện</button>
+            <button data-tab="music" class="s-tab-btn py-2 rounded-xl text-[10.5px] font-bold text-white/75">Nhạc</button>
+            <button data-tab="export" class="s-tab-btn py-2 rounded-xl text-[10.5px] font-bold text-white/75">Xuất &amp; Lưu</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4 text-left">
+
+            <!-- TAB 1: NỘI DUNG & THỜI GIAN -->
+            <div id="stab-event" class="s-tab-panel space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1">Tiêu đề</label>
+                    <input id="inTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1">Phụ đề</label>
+                    <input id="inSubtitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1">Ngày giờ đích</label>
+                    <input id="inTargetDate" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white [color-scheme:dark]">
+                    <div class="grid grid-cols-2 gap-1.5 mt-2">
+                        <button data-date="2027-02-06T00:00" class="preset-date py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Mùng 1 Tết (06/02)</button>
+                        <button data-date="2027-02-05T18:00" class="preset-date py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold">30 Tết (05/02)</button>
+                        <button data-date="2027-02-04T18:00" class="preset-date py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold">29 Tết (04/02)</button>
+                        <button data-date="2027-02-03T18:00" class="preset-date py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold">28 Tết (03/02)</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1">Ngày bắt đầu (tính % tiến độ)</label>
+                    <input id="inStartDate" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white [color-scheme:dark]">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1.5">Kiểu đồng hồ</label>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button data-layout="grid" class="layout-btn py-2 rounded-xl bg-white/10 text-xs font-bold">4 Ô Vuông</button>
+                        <button data-layout="minimal" class="layout-btn py-2 rounded-xl bg-white/10 text-xs font-bold">Tối Giản</button>
+                        <button data-layout="ring" class="layout-btn py-2 rounded-xl bg-white/10 text-xs font-bold">Vòng Tròn</button>
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">Hiện giây</span><input id="tgSeconds" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">Hiện thanh tiến độ</span><input id="tgProgress" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1">Lời chúc khi đếm về 0</label>
+                    <input id="inCompleteMsg" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-300">
+                </div>
+            </div>
+
+            <!-- TAB 2: GIAO DIỆN & HIỆU ỨNG -->
+            <div id="stab-visuals" class="s-tab-panel hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1.5">6 Cảnh nền động</label>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button data-bg="velvet_red" class="bg-btn p-2 rounded-xl bg-white/10 text-xs font-semibold text-left">🌹 Nhung Đỏ Ánh Vàng</button>
+                        <button data-bg="lantern_night" class="bg-btn p-2 rounded-xl bg-white/10 text-xs font-semibold text-left">🏮 Đêm Đèn Lồng Ấm</button>
+                        <button data-bg="peach_sunrise" class="bg-btn p-2 rounded-xl bg-white/10 text-xs font-semibold text-left">🌸 Bình Minh Hoa Đào</button>
+                        <button data-bg="midnight_fw" class="bg-btn p-2 rounded-xl bg-white/10 text-xs font-semibold text-left">🎆 Pháo Hoa Giao Thừa</button>
+                        <button data-bg="royal_lacquer" class="bg-btn p-2 rounded-xl bg-white/10 text-xs font-semibold text-left">🍷 Sơn Mài Hoàng Gia</button>
+                        <button data-bg="golden_silk" class="bg-btn p-2 rounded-xl bg-white/10 text-xs font-semibold text-left">🌼 Lụa Vàng Tối Giản</button>
+                    </div>
+                </div>
+
+                <!-- Upload GIF / Ảnh -->
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="text-xs font-bold text-amber-200">Tải Ảnh / GIF / WebP Động riêng</div>
+                    <div class="flex gap-2">
+                        <label class="flex-1 py-2 rounded-xl bg-amber-400/20 border border-dashed border-amber-300/50 text-center text-xs font-bold cursor-pointer">
+                            Chọn tệp ảnh / GIF
+                            <input id="inMediaFile" type="file" accept=".gif,.webp,.png,.jpg,.jpeg,image/*" class="hidden">
+                        </label>
+                        <button id="btnClearMedia" class="hidden px-3 py-2 rounded-xl bg-rose-500/25 text-rose-200 text-xs font-bold">Xóa</button>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <input id="inMediaUrl" type="url" placeholder="Hoặc dán link trực tiếp ảnh / GIF..." class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white">
+                        <button id="btnApplyMediaUrl" class="px-3 py-2 rounded-xl bg-amber-400 text-red-950 text-xs font-bold">Dùng</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-white/80 mb-1"><span>Độ tối lớp phủ</span><span id="valOverlay">28%</span></div>
+                    <input id="inOverlay" type="range" min="0" max="80" value="28" class="w-full">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1.5">6 Chủ đề màu Tết</label>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button data-theme="son_mai" class="theme-btn py-2 rounded-xl bg-red-900/70 border border-amber-300/30 text-[11px] font-bold">Đỏ Sơn Mài</button>
+                        <button data-theme="vang_mai" class="theme-btn py-2 rounded-xl bg-amber-700/70 border border-amber-300/30 text-[11px] font-bold">Vàng Mai</button>
+                        <button data-theme="hong_dao" class="theme-btn py-2 rounded-xl bg-pink-800/70 border border-pink-300/30 text-[11px] font-bold">Hồng Đào</button>
+                        <button data-theme="giao_thua" class="theme-btn py-2 rounded-xl bg-slate-900/80 border border-amber-300/30 text-[11px] font-bold">Giao Thừa</button>
+                        <button data-theme="ngoc_luc_bao" class="theme-btn py-2 rounded-xl bg-emerald-900/80 border border-emerald-300/30 text-[11px] font-bold">Ngọc Lục</button>
+                        <button data-theme="ruou_vang" class="theme-btn py-2 rounded-xl bg-rose-950/80 border border-amber-300/30 text-[11px] font-bold">Rượu Vang</button>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">Hiện khung nhạc trong Chế độ Widget</span><input id="tgShowSpotifyInWidget" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">Chuyển động nền Ken Burns</span><input id="tgKenBurns" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">🌸 Hoa đào &amp; hoa mai rơi</span><input id="tgPetals" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">🏮 Đèn lồng &amp; hoa đăng</span><input id="tgLanterns" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">🎆 Pháo hoa nền nhẹ</span><input id="tgFireworks" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 cursor-pointer"><span class="text-xs">✨ Chim én &amp; bụi vàng</span><input id="tgSwallows" type="checkbox" class="w-4 h-4 accent-amber-400"></label>
+                </div>
+            </div>
+
+            <!-- TAB 3: NHẠC -->
+            <div id="stab-music" class="s-tab-panel hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1.5">Nguồn nhạc chính</label>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button data-mmode="spotify" class="mmode-btn py-2 rounded-xl bg-white/10 text-xs font-bold">🎧 Spotify Embed</button>
+                        <button data-mmode="local_mp3" class="mmode-btn py-2 rounded-xl bg-white/10 text-xs font-bold">💾 MP3 trên máy</button>
+                        <button data-mmode="app_links" class="mmode-btn py-2 rounded-xl bg-white/10 text-xs font-bold">↗ Chỉ mở app ngoài</button>
+                        <button data-mmode="youtube" class="mmode-btn py-2 rounded-xl bg-white/10 text-xs font-bold">▶️ YouTube dự phòng</button>
+                    </div>
+                </div>
+
+                <!-- Cấu hình Spotify -->
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="text-xs font-bold text-[#86efac]">Quản lý Playlist / Bài hát Spotify</div>
+                    <input id="inSpotifyUrl" type="text" placeholder="Dán link Spotify (playlist / track / album)..." class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white placeholder-white/45 focus:outline-none">
+                    <input id="inSpotifyLabel" type="text" placeholder="Tên gợi nhớ (vd: Playlist Tết của mình)" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white placeholder-white/45 focus:outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btnSettingsPasteSpotify" class="py-2 rounded-xl bg-white/10 text-xs font-semibold">📋 Dán link</button>
+                        <button id="btnAddSpotifyItem" class="py-2 rounded-xl bg-[#1DB954] text-black text-xs font-extrabold">+ Thêm vào list</button>
+                    </div>
+
+                    <div id="spotifyItemList" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll"></div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div>
+                            <div class="text-[11px] text-white/70 mb-1">Chiều cao khung</div>
+                            <select id="selSpotifyHeight" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-xs text-white">
+                                <option value="152">Gọn (152px)</option>
+                                <option value="352">Danh sách (352px)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-white/70 mb-1">Tông màu Spotify</div>
+                            <select id="selSpotifyTheme" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-xs text-white">
+                                <option value="0">Tối (Dark)</option>
+                                <option value="1">Sáng (Light)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center justify-between pt-1 cursor-pointer">
+                        <span class="text-xs text-white/85">Tự xoay đổi list khác mỗi lần mở</span>
+                        <input id="tgSpotifyAutoRotate" type="checkbox" class="w-4 h-4 accent-amber-400">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-white/80 mb-1">Link NhacCuaTui tùy chỉnh</label>
+                    <input id="inNctUrl" type="url" placeholder="https://www.nhaccuatui.com/..." class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white">
+                </div>
+
+                <!-- Upload MP3 Offline -->
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="text-xs font-bold text-amber-200">Kho MP3 trên máy (Offline · IndexedDB)</div>
+                    <label class="block w-full py-2.5 rounded-xl bg-amber-400/20 border border-dashed border-amber-300/50 text-center text-xs font-bold text-amber-100 cursor-pointer">
+                        + Chọn nhiều tệp .mp3 / .m4a / .wav
+                        <input id="inMp3Files" type="file" accept="audio/*" multiple class="hidden">
+                    </label>
+                    <div class="flex items-center justify-between text-[11px] text-white/75">
+                        <span id="mp3CountLabel">0 tệp đã lưu</span>
+                        <select id="selMp3Clip" class="px-2 py-1 rounded-lg bg-black/40 border border-white/15 text-[11px] text-white">
+                            <option value="0">Phát Full</option>
+                            <option value="15">Đoạn 15s</option>
+                            <option value="25">Đoạn 25s</option>
+                            <option value="30">Đoạn 30s</option>
+                        </select>
+                    </div>
+                    <button id="btnClearMp3" class="text-[11px] text-rose-300 font-semibold hover:underline">Xóa toàn bộ MP3 đã lưu</button>
+                </div>
+
+                <!-- YouTube dự phòng -->
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="text-xs font-bold text-amber-200">YouTube (Dự phòng)</div>
+                    <input id="inYtFallbackUrl" type="text" placeholder="Dán link video / playlist YouTube..." class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white">
+                    <select id="selYtClip" class="w-full px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-xs text-white">
+                        <option value="0">Phát Full video</option>
+                        <option value="15">Ngắn 15s</option>
+                        <option value="25">Ngắn 25s</option>
+                        <option value="30">Ngắn 30s</option>
+                        <option value="45">Ngắn 45s</option>
+                    </select>
+                    <button id="btnSaveYtFallback" class="w-full py-2 rounded-xl bg-white/15 text-xs font-bold">Lưu &amp; phát bằng YouTube</button>
+                </div>
+            </div>
+
+            <!-- TAB 4: XUẤT & LƯU -->
+            <div id="stab-export" class="s-tab-panel hidden space-y-3.5">
+                <div class="p-3.5 rounded-2xl bg-amber-400/15 border border-amber-300/35 space-y-2.5">
+                    <div class="text-xs font-extrabold text-amber-200">Xuất bản gắn sẵn cài đặt &amp; Spotify</div>
+                    <p class="text-[11px] text-white/80 leading-relaxed">
+                        Tạo tệp <code>index.html</code> mới có sẵn toàn bộ cài đặt, ngày về quê, chủ đề, hiệu ứng và playlist Spotify của bạn. Mở lên vào thẳng đồng hồ đếm ngược, không qua màn chào.
+                    </p>
+                    <button id="btnDownloadBaked" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-red-950 font-extrabold text-xs shadow-lg active:scale-95 transition">
+                        ⬇️ Tải file index.html đã gắn sẵn cài đặt
+                    </button>
+                </div>
+
+                <!-- Sao lưu JSON -->
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="text-xs font-bold text-amber-200">Sao lưu / Khôi phục JSON</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btnExportJson" class="py-2 rounded-xl bg-white/10 text-xs font-bold">Xuất JSON</button>
+                        <label class="py-2 rounded-xl bg-white/10 text-xs font-bold text-center cursor-pointer">
+                            Nhập JSON
+                            <input id="inImportJson" type="file" accept=".json,application/json" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 text-[11px] text-white/80 leading-relaxed">
+                    <div class="font-bold text-amber-200">Cách đưa ra màn hình chính Android:</div>
+                    <p><strong>1. Lối tắt nhanh:</strong> Mở link bằng Chrome → bấm <strong>⋮</strong> → <strong>Thêm vào màn hình chính</strong>.</p>
+                    <p><strong>2. Widget sống ngay trên màn hình chính:</strong> Kéo file <code>index.html</code> lên <strong>app.netlify.com/drop</strong> để lấy link <code>https://</code>, sau đó cài app <strong>Web Widget</strong> trên CH Play và dán link đó vào.</p>
+                </div>
+
+                <button id="btnResetDefaults" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-xs font-bold text-rose-200">
+                    ↺ Đặt lại mặc định
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[10001] px-4 py-2 rounded-full bg-black/88 border border-amber-300/45 text-amber-100 text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap"></div>
+
+    <script>
+        /* =========================================================
+           CẤU HÌNH GẮN SẴN (BAKED_CONFIG)
+           Khi xuất file index.html từ tab "Xuất & Lưu",
+           toàn bộ cài đặt & playlist Spotify sẽ được ghi vào đây.
+        ========================================================== */
+        const BAKED_CONFIG = null;
+
+        const STORAGE_KEY = 'tet2027_spotify_widget_v2';
+        const DEFAULT_CFG = {
+            title: 'Về Quê Đón Tết',
+            subtitle: 'Tết Đinh Mùi 2027 · Về nhà là có Tết',
+            targetDate: '2027-02-06T00:00',
+            startDate: '2026-12-01T00:00',
+            completeMsg: 'Chúc năm mới Đinh Mùi 2027 vạn sự như ý, bình an sum vầy!',
+            layout: 'grid',
+            theme: 'son_mai',
+            bgPreset: 'velvet_red',
+            mediaDataUrl: null,
+            mediaUrl: '',
+            overlayOpacity: 28,
+            kenBurns: true,
+            showSeconds: true,
+            showProgress: true,
+            widgetMode: false,
+            showSpotifyInWidget: true,
+            layerPetals: true,
+            layerFireworks: true,
+            layerLanterns: true,
+            layerSwallows: true,
+            musicMode: 'spotify',
+            spotifyItems: [],
+            spotifyHeight: 152,
+            spotifyTheme: 0,
+            spotifyAutoRotate: true,
+            spotifyLastId: '',
+            nctUrl: 'https://www.nhaccuatui.com/',
+            mp3ClipSec: 0,
+            ytFallbackUrl: '',
+            ytClipSec: 0
+        };
+
+        function readQueryOverrides() {
+            const p = new URLSearchParams(window.location.search);
+            const out = {};
+            if (p.get('title')) out.title = p.get('title');
+            if (p.get('date')) out.targetDate = p.get('date');
+            if (p.get('spotify')) {
+                const parsed = parseSpotifyInput(p.get('spotify'));
+                if (parsed) {
+                    out.spotifyItems = [{ ...parsed, label: 'Playlist từ link chia sẻ' }];
+                    out.musicMode = 'spotify';
+                }
+            }
+            return out;
+        }
+
+        function loadCfg() {
+            let local = {};
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) local = JSON.parse(raw);
+            } catch {}
+            const baked = (BAKED_CONFIG && typeof BAKED_CONFIG === 'object') ? BAKED_CONFIG : {};
+            const q = readQueryOverrides();
+            return { ...DEFAULT_CFG, ...baked, ...local, ...q };
+        }
+
+        let cfg = loadCfg();
+        let activeSpotifyIndex = 0;
+        let sessionBlobUrl = null;
+        let musicPanelVisible = true;
+        const $ = id => document.getElementById(id);
+
+        function saveCfg() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+            } catch {
+                showToast('Bộ nhớ đầy — ảnh lớn chỉ giữ trong phiên này.');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = $('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2600);
+        }
+
+        /* =========================================================
+           SPOTIFY URL / URI PARSER
+        ========================================================== */
+        function parseSpotifyInput(raw) {
+            if (!raw || typeof raw !== 'string') return null;
+            const s = raw.trim();
+            const urlMatch = s.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?(playlist|track|album|artist|episode|show)\/([a-zA-Z0-9]+)/i);
+            if (urlMatch) return { type: urlMatch[1].toLowerCase(), id: urlMatch[2] };
+            const uriMatch = s.match(/^spotify:(playlist|track|album|artist|episode|show):([a-zA-Z0-9]+)$/i);
+            if (uriMatch) return { type: uriMatch[1].toLowerCase(), id: uriMatch[2] };
+            return null;
+        }
+
+        function buildSpotifyEmbedUrl(item) {
+            return `https://open.spotify.com/embed/${item.type}/${item.id}?utm_source=generator&theme=${cfg.spotifyTheme}`;
+        }
+
+        function buildSpotifyOpenUrl(item) {
+            return `https://open.spotify.com/${item.type}/${item.id}`;
+        }
+
+        function pickInitialSpotifyIndex() {
+            if (!cfg.spotifyItems || cfg.spotifyItems.length === 0) { activeSpotifyIndex = 0; return; }
+            if (cfg.spotifyItems.length === 1 || !cfg.spotifyAutoRotate) { activeSpotifyIndex = 0; return; }
+            const pool = cfg.spotifyItems.map((it, idx) => ({ it, idx })).filter(x => x.it.id !== cfg.spotifyLastId);
+            const chosen = pool[Math.floor(Math.random() * pool.length)] || { idx: 0, it: cfg.spotifyItems[0] };
+            activeSpotifyIndex = chosen.idx;
+            cfg.spotifyLastId = chosen.it.id;
+            saveCfg();
+        }
+
+        function renderSpotifyUI() {
+            const hasItems = cfg.spotifyItems && cfg.spotifyItems.length > 0;
+            $('spotifyEmptyState').classList.toggle('hidden', hasItems);
+            $('spotifyLoadedState').classList.toggle('hidden', !hasItems);
+
+            const nctHref = cfg.nctUrl || 'https://www.nhaccuatui.com/';
+            $('linkOpenNCT').href = nctHref;
+            $('emptyOpenNCT').href = nctHref;
+            $('appOnlyNCT').href = nctHref;
+
+            if (!hasItems) {
+                $('appOnlySpotify').href = 'https://open.spotify.com/';
+                return;
+            }
+            if (activeSpotifyIndex >= cfg.spotifyItems.length) activeSpotifyIndex = 0;
+            const item = cfg.spotifyItems[activeSpotifyIndex];
+            const openUrl = buildSpotifyOpenUrl(item);
+            const embedUrl = buildSpotifyEmbedUrl(item);
+
+            $('spotifyNowLabel').textContent = item.label || `Playlist Tết (${item.type})`;
+            $('btnShuffleSpotify').classList.toggle('hidden', cfg.spotifyItems.length < 2);
+            $('linkOpenSpotifyApp').href = openUrl;
+            $('appOnlySpotify').href = openUrl;
+
+            $('spotifyFrameContainer').innerHTML = `<iframe style="border-radius:12px" src="${embedUrl}" width="100%" height="${cfg.spotifyHeight}" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        }
+
+        function renderSpotifySettingsList() {
+            const box = $('spotifyItemList');
+            if (!cfg.spotifyItems.length) {
+                box.innerHTML = `<div class="text-[11px] text-white/45 text-center py-2">Chưa có link Spotify nào</div>`;
+                return;
+            }
+            box.innerHTML = cfg.spotifyItems.map((it, i) => `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-black/30 border border-white/10">
+                    <button data-sp-play="${i}" class="sp-play-btn min-w-0 flex-1 text-left">
+                        <div class="text-xs font-bold truncate ${i === activeSpotifyIndex ? 'text-[#86efac]' : 'text-white'}">${it.label || `${it.type}: ${it.id}`}</div>
+                        <div class="text-[10px] text-white/50 truncate">${it.type}/${it.id}</div>
+                    </button>
+                    <button data-sp-del="${i}" class="sp-del-btn px-2 py-1 rounded-lg bg-rose-500/25 text-rose-200 text-[10px] font-bold">Xóa</button>
+                </div>
+            `).join('');
+            box.querySelectorAll('.sp-play-btn').forEach(b => b.addEventListener('click', () => {
+                activeSpotifyIndex = Number(b.dataset.spPlay);
+                renderSpotifyUI();
+                renderSpotifySettingsList();
+            }));
+            box.querySelectorAll('.sp-del-btn').forEach(b => b.addEventListener('click', () => {
+                cfg.spotifyItems.splice(Number(b.dataset.spDel), 1);
+                if (activeSpotifyIndex >= cfg.spotifyItems.length) activeSpotifyIndex = 0;
+                saveCfg();
+                renderSpotifyUI();
+                renderSpotifySettingsList();
+            }));
+        }
+
+        function addSpotifyFromText(urlText, labelText) {
+            const parsed = parseSpotifyInput(urlText);
+            if (!parsed) {
+                return { ok: false, msg: 'Link chưa đúng định dạng Spotify (vd: https://open.spotify.com/playlist/...).' };
+            }
+            const item = { ...parsed, label: (labelText || '').trim() || `Playlist Tết (${parsed.type})` };
+            cfg.spotifyItems.push(item);
+            activeSpotifyIndex = cfg.spotifyItems.length - 1;
+            cfg.musicMode = 'spotify';
+            saveCfg();
+            renderMusicMode();
+            renderSpotifyUI();
+            renderSpotifySettingsList();
+            showToast('Đã nhúng Spotify thành công!');
+            return { ok: true };
+        }
+
+        async function readClipboardSafe(targetInput) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const txt = await navigator.clipboard.readText();
+                    if (txt) { targetInput.value = txt.trim(); showToast('Đã dán từ bộ nhớ tạm'); return; }
+                }
+            } catch {}
+            targetInput.focus();
+            showToast('Hãy nhấn giữ ô nhập và chọn Dán (Paste).');
+        }
+
+        /* =========================================================
+           INDEXEDDB CHO MP3 OFFLINE
+        ========================================================== */
+        let idb = null;
+        let mp3List = [];
+        let mp3Index = 0;
+        let mp3BlobUrl = null;
+        let mp3ClipTimer = null;
+
+        function openIDB() {
+            return new Promise(res => {
+                try {
+                    const req = indexedDB.open('TetWidgetAudioDB', 1);
+                    req.onupgradeneeded = e => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains('tracks')) db.createObjectStore('tracks', { keyPath: 'id', autoIncrement: true });
+                    };
+                    req.onsuccess = e => { idb = e.target.result; loadMp3FromIDB().then(res); };
+                    req.onerror = () => res();
+                } catch { res(); }
+            });
+        }
+        function loadMp3FromIDB() {
+            return new Promise(res => {
+                if (!idb) return res();
+                const tx = idb.transaction('tracks', 'readonly');
+                const req = tx.objectStore('tracks').getAll();
+                req.onsuccess = () => {
+                    mp3List = req.result || [];
+                    $('mp3CountLabel').textContent = `${mp3List.length} tệp đã lưu`;
+                    if (mp3List.length) $('mp3TrackName').textContent = mp3List[0].name;
+                    res();
+                };
+                req.onerror = () => res();
+            });
+        }
+        function playMp3At(idx) {
+            if (!mp3List.length) return;
+            mp3Index = (idx + mp3List.length) % mp3List.length;
+            const item = mp3List[mp3Index];
+            if (mp3BlobUrl) URL.revokeObjectURL(mp3BlobUrl);
+            mp3BlobUrl = URL.createObjectURL(item.blob);
+            const audio = $('localAudioEl');
+            audio.src = mp3BlobUrl;
+            audio.play().catch(() => {});
+            $('mp3TrackName').textContent = item.name;
+            $('btnMp3Play').textContent = '⏸';
+            clearInterval(mp3ClipTimer);
+            if (cfg.mp3ClipSec > 0) {
+                mp3ClipTimer = setInterval(() => {
+                    if (audio.currentTime >= cfg.mp3ClipSec) playMp3At(mp3Index + 1);
+                }, 400);
+            }
+        }
+
+        /* =========================================================
+           YOUTUBE DỰ PHÒNG
+        ========================================================== */
+        function parseYtId(str) {
+            const m = (str || '').match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})|^([a-zA-Z0-9_-]{11})$/);
+            return m ? (m[1] || m[2]) : null;
+        }
+        function renderYtFallback() {
+            const id = parseYtId(cfg.ytFallbackUrl);
+            const box = $('ytFallbackMount');
+            if (!id) {
+                box.innerHTML = `<span class="text-xs text-white/55 px-3 text-center">Thêm link YouTube trong ⚙️ Tùy chỉnh → Nhạc</span>`;
+                return;
+            }
+            const endParam = cfg.ytClipSec > 0 ? `&end=${cfg.ytClipSec}` : '';
+            box.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1${endParam}" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        function renderMusicMode() {
+            $('spotifyModePanel').classList.toggle('hidden', cfg.musicMode !== 'spotify');
+            $('appLinksModePanel').classList.toggle('hidden', cfg.musicMode !== 'app_links');
+            $('mp3ModePanel').classList.toggle('hidden', cfg.musicMode !== 'local_mp3');
+            $('youtubeModePanel').classList.toggle('hidden', cfg.musicMode !== 'youtube');
+
+            document.querySelectorAll('.mmode-btn').forEach(b => {
+                const act = b.dataset.mmode === cfg.musicMode;
+                b.classList.toggle('bg-amber-400', act);
+                b.classList.toggle('text-red-950', act);
+            });
+            if (cfg.musicMode === 'youtube') renderYtFallback();
+        }
+
+        /* =========================================================
+           CANVAS 60FPS: HOA ĐÀO/MAI, PHÁO HOA, ĐÈN TRỜI, CHIM ÉN
+        ========================================================== */
+        const canvas = $('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        let cw = 0, ch = 0;
+        let petals = [], fireworks = [], lanterns = [], swallows = [];
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cw = window.innerWidth; ch = window.innerHeight;
+            canvas.width = cw * dpr; canvas.height = ch * dpr;
+            canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function seedFx() {
+            petals = Array.from({ length: 24 }, () => ({
+                x: Math.random() * cw, y: Math.random() * ch,
+                s: Math.random() * 4.5 + 4, vy: Math.random() * 1.1 + 0.5,
+                vx: Math.random() * 0.6 - 0.3, a: Math.random() * Math.PI * 2,
+                sp: (Math.random() - 0.5) * 0.04, ph: Math.random() * 6, dao: Math.random() < 0.55
+            }));
+            lanterns = Array.from({ length: 6 }, () => ({
+                x: Math.random() * cw, y: Math.random() * ch, s: Math.random() * 0.4 + 0.55, vy: Math.random() * 0.3 + 0.15, ph: Math.random() * 6
+            }));
+            swallows = Array.from({ length: 4 }, () => ({
+                x: Math.random() * cw, y: Math.random() * ch * 0.5 + 30, vx: Math.random() * 1.2 + 0.8, ph: Math.random() * 6
+            }));
+        }
+        seedFx();
+
+        function spawnFw(x, y) {
+            const colors = ['#fde047', '#fbbf24', '#fb7185', '#f97316', '#ffffff'];
+            const main = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 30; i++) {
+                const ang = (Math.PI * 2 * i) / 30;
+                const spd = Math.random() * 3.6 + 1.2;
+                fireworks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, decay: Math.random() * 0.016 + 0.012, c: i % 3 === 0 ? '#fef08a' : main });
+            }
+        }
+
+        let lastFw = 0;
+        function animateFx(ts) {
+            ctx.clearRect(0, 0, cw, ch);
+            if (cfg.layerLanterns) {
+                lanterns.forEach(l => {
+                    l.ph += 0.015; l.y -= l.vy; l.x += Math.sin(l.ph) * 0.25;
+                    if (l.y < -30) { l.y = ch + 30; l.x = Math.random() * cw; }
+                    ctx.save(); ctx.translate(l.x, l.y); ctx.scale(l.s, l.s);
+                    ctx.fillStyle = 'rgba(251,191,36,0.2)'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#fbbf24'; ctx.fillRect(-6, -9, 12, 16);
+                    ctx.restore();
+                });
+            }
+            if (cfg.layerSwallows) {
+                ctx.strokeStyle = 'rgba(253,224,71,0.55)'; ctx.lineWidth = 1.5;
+                swallows.forEach(sw => {
+                    sw.ph += 0.14; sw.x += sw.vx;
+                    if (sw.x > cw + 25) { sw.x = -25; sw.y = Math.random() * ch * 0.5 + 30; }
+                    const w = Math.sin(sw.ph) * 4.5;
+                    ctx.save(); ctx.translate(sw.x, sw.y); ctx.beginPath();
+                    ctx.moveTo(-9, w); ctx.quadraticCurveTo(-3, -4, 0, 0); ctx.quadraticCurveTo(3, -4, 9, w); ctx.stroke();
+                    ctx.restore();
+                });
+            }
+            if (cfg.layerPetals) {
+                petals.forEach(p => {
+                    p.ph += 0.025; p.x += p.vx + Math.sin(p.ph) * 0.45; p.y += p.vy; p.a += p.sp;
+                    if (p.y > ch + 20) { p.y = -15; p.x = Math.random() * cw; }
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+                    ctx.globalAlpha = 0.8; ctx.fillStyle = p.dao ? '#f9a8d4' : '#fde047';
+                    ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.7, p.s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                });
+            }
+            if (cfg.layerFireworks && ts - lastFw > 2400) {
+                lastFw = ts;
+                spawnFw(cw * (0.15 + Math.random() * 0.7), ch * (0.12 + Math.random() * 0.35));
+            }
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const f = fireworks[i];
+                f.vx *= 0.98; f.vy = f.vy * 0.98 + 0.06; f.x += f.vx; f.y += f.vy; f.life -= f.decay;
+                if (f.life <= 0) { fireworks.splice(i, 1); continue; }
+                ctx.save(); ctx.globalAlpha = f.life; ctx.fillStyle = f.c;
+                ctx.beginPath(); ctx.arc(f.x, f.y, 2.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            }
+            requestAnimationFrame(animateFx);
+        }
+
+        /* =========================================================
+           ĐẾM NGƯỢC & GIAO DIỆN
+        ========================================================== */
+        function setDigit(el, val) {
+            const s = String(val).padStart(2, '0');
+            if (el.textContent !== s) {
+                el.textContent = s;
+                el.classList.remove('digit-pop');
+                void el.offsetWidth;
+                el.classList.add('digit-pop');
+            }
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const target = new Date(cfg.targetDate).getTime();
+            const start = new Date(cfg.startDate).getTime();
+            const diff = target - now;
+
+            if (isNaN(target) || diff <= 0) {
+                $('layoutGrid').classList.add('hidden');
+                $('layoutMinimal').classList.add('hidden');
+                $('layoutRing').classList.add('hidden');
+                $('celebrationBox').classList.remove('hidden');
+                $('celebrationMsg').textContent = cfg.completeMsg;
+                $('progressBar').style.width = '100%';
+                $('progressPercent').textContent = '100%';
+                return;
+            }
+
+            $('celebrationBox').classList.add('hidden');
+            $('layoutGrid').classList.toggle('hidden', cfg.layout !== 'grid');
+            $('layoutMinimal').classList.toggle('hidden', cfg.layout !== 'minimal');
+            $('layoutRing').classList.toggle('hidden', cfg.layout !== 'ring');
+
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff / 3600000) % 24);
+            const m = Math.floor((diff / 60000) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            setDigit($('daysVal'), d); setDigit($('hoursVal'), h); setDigit($('minutesVal'), m); setDigit($('secondsVal'), s);
+            $('minDaysVal').textContent = d;
+            $('minHMSVal').textContent = cfg.showSeconds ? `${String(h).padStart(2,'0')} : ${String(m).padStart(2,'0')} : ${String(s).padStart(2,'0')}` : `${String(h).padStart(2,'0')} : ${String(m).padStart(2,'0')}`;
+            $('ringDaysVal').textContent = d;
+            $('ringHMSVal').textContent = cfg.showSeconds ? `${String(h).padStart(2,'0')}g ${String(m).padStart(2,'0')}p ${String(s).padStart(2,'0')}s` : `${String(h).padStart(2,'0')}g ${String(m).padStart(2,'0')}p`;
+
+            const pct = (!isNaN(start) && target > start) ? Math.max(0, Math.min(100, ((now - start) / (target - start)) * 100)) : 0;
+            $('progressBar').style.width = `${pct.toFixed(1)}%`;
+            $('progressPercent').textContent = `${Math.floor(pct)}%`;
+            $('ringCircle').style.strokeDashoffset = (552.92 * (1 - pct / 100)).toFixed(2);
+        }
+
+        function applyAll() {
+            document.body.dataset.theme = cfg.theme;
+            $('displayTitle').textContent = cfg.title;
+            $('displaySubtitle').textContent = cfg.subtitle;
+            const dt = new Date(cfg.targetDate);
+            if (!isNaN(dt)) {
+                const hh = String(dt.getHours()).padStart(2, '0');
+                const mm = String(dt.getMinutes()).padStart(2, '0');
+                const dd = String(dt.getDate()).padStart(2, '0');
+                const mo = String(dt.getMonth() + 1).padStart(2, '0');
+                $('targetDateBadge').textContent = `${hh}:${mm} ${dd}/${mo}/${dt.getFullYear()}`;
+            }
+
+            $('bgBaseLayer').className = `bg-${cfg.bgPreset}`;
+            const img = $('customMediaImg');
+            const src = sessionBlobUrl || cfg.mediaDataUrl || cfg.mediaUrl;
+            if (src) {
+                img.src = src; img.style.display = 'block';
+                img.classList.toggle('ken-burns', cfg.kenBurns);
+                $('btnClearMedia').classList.remove('hidden');
+            } else {
+                img.style.display = 'none';
+                $('btnClearMedia').classList.add('hidden');
+            }
+            $('overlayTintLayer').style.background = `rgba(0,0,0,${cfg.overlayOpacity / 100})`;
+            $('valOverlay').textContent = `${cfg.overlayOpacity}%`;
+            $('lanternDecor').classList.toggle('hidden', !cfg.layerLanterns);
+
+            $('secondsBox').classList.toggle('hidden', !cfg.showSeconds);
+            $('layoutGrid').classList.toggle('grid-cols-3', !cfg.showSeconds);
+            $('layoutGrid').classList.toggle('grid-cols-4', cfg.showSeconds);
+            $('progressSection').style.display = cfg.showProgress ? 'block' : 'none';
+
+            document.body.classList.toggle('widget-mode', cfg.widgetMode);
+            document.body.classList.toggle('hide-spotify-in-widget', !cfg.showSpotifyInWidget);
+            $('btnToggleWidgetMode').classList.toggle('active', cfg.widgetMode);
+
+            document.querySelectorAll('.bg-btn').forEach(b => b.classList.toggle('ring-2', b.dataset.bg === cfg.bgPreset));
+            document.querySelectorAll('.layout-btn').forEach(b => b.classList.toggle('ring-2', b.dataset.layout === cfg.layout));
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('ring-2', b.dataset.theme === cfg.theme));
+
+            renderMusicMode();
+            updateCountdown();
+        }
+
+        function syncInputs() {
+            $('inTitle').value = cfg.title;
+            $('inSubtitle').value = cfg.subtitle;
+            $('inTargetDate').value = cfg.targetDate;
+            $('inStartDate').value = cfg.startDate;
+            $('inCompleteMsg').value = cfg.completeMsg;
+            $('selSpotifyHeight').value = String(cfg.spotifyHeight);
+            $('selSpotifyTheme').value = String(cfg.spotifyTheme);
+            $('tgSpotifyAutoRotate').checked = cfg.spotifyAutoRotate;
+            $('inNctUrl').value = cfg.nctUrl;
+            $('selMp3Clip').value = String(cfg.mp3ClipSec);
+            $('inYtFallbackUrl').value = cfg.ytFallbackUrl;
+            $('selYtClip').value = String(cfg.ytClipSec);
+            $('inOverlay').value = cfg.overlayOpacity;
+            $('tgSeconds').checked = cfg.showSeconds;
+            $('tgProgress').checked = cfg.showProgress;
+            $('tgShowSpotifyInWidget').checked = cfg.showSpotifyInWidget;
+            $('tgKenBurns').checked = cfg.kenBurns;
+            $('tgPetals').checked = cfg.layerPetals;
+            $('tgFireworks').checked = cfg.layerFireworks;
+            $('tgLanterns').checked = cfg.layerLanterns;
+            $('tgSwallows').checked = cfg.layerSwallows;
+        }
+
+        function openSettings(tabName) {
+            syncInputs();
+            renderSpotifySettingsList();
+            if (tabName) switchTab(tabName);
+            $('drawerBackdrop').classList.remove('opacity-0', 'pointer-events-none');
+            $('settingsDrawer').classList.remove('translate-y-full', 'md:translate-x-full');
+        }
+        function closeSettings() {
+            $('drawerBackdrop').classList.add('opacity-0', 'pointer-events-none');
+            $('settingsDrawer').classList.add('translate-y-full', 'md:translate-x-full');
+        }
+        function switchTab(tab) {
+            document.querySelectorAll('.s-tab-btn').forEach(b => {
+                const act = b.dataset.tab === tab;
+                b.classList.toggle('bg-amber-400', act);
+                b.classList.toggle('text-red-950', act);
+                b.classList.toggle('text-white/75', !act);
+            });
+            document.querySelectorAll('.s-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `stab-${tab}`));
+        }
+
+        function downloadBakedHtml() {
+            const exportCfg = { ...cfg };
+            const safeJson = JSON.stringify(exportCfg, null, 2).replace(/<\/script/gi, '<\\/script');
+            let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            html = html.replace(/const BAKED_CONFIG = [\s\S]*?;/, `const BAKED_CONFIG = ${safeJson};`);
+            const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Đã tải tệp index.html gắn sẵn cài đặt!');
+        }
+
+        /* =========================================================
+           SỰ KIỆN
+        ========================================================== */
+        $('btnOpenSettings').addEventListener('click', () => openSettings());
+        $('btnCloseSettings').addEventListener('click', closeSettings);
+        $('drawerBackdrop').addEventListener('click', closeSettings);
+        document.querySelectorAll('.s-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        $('btnToggleMusicPanel').addEventListener('click', () => {
+            musicPanelVisible = !musicPanelVisible;
+            $('musicCardSection').classList.toggle('hidden', !musicPanelVisible);
+            $('btnToggleMusicPanel').classList.toggle('active', musicPanelVisible);
+        });
+        $('btnToggleWidgetMode').addEventListener('click', () => {
+            cfg.widgetMode = !cfg.widgetMode;
+            saveCfg();
+            applyAll();
+            showToast(cfg.widgetMode ? 'Đã bật Chế độ Widget gọn' : 'Đã hiện đầy đủ');
+        });
+
+        // Spotify quick embed
+        $('btnPasteSpotify').addEventListener('click', () => readClipboardSafe($('quickSpotifyInput')));
+        $('btnEmbedSpotifyQuick').addEventListener('click', () => {
+            const res = addSpotifyFromText($('quickSpotifyInput').value, '');
+            const err = $('quickSpotifyError');
+            if (!res.ok) { err.textContent = res.msg; err.classList.remove('hidden'); }
+            else { err.classList.add('hidden'); $('quickSpotifyInput').value = ''; }
+        });
+        $('btnShuffleSpotify').addEventListener('click', () => {
+            if (cfg.spotifyItems.length < 2) return;
+            activeSpotifyIndex = (activeSpotifyIndex + 1) % cfg.spotifyItems.length;
+            cfg.spotifyLastId = cfg.spotifyItems[activeSpotifyIndex].id;
+            saveCfg();
+            renderSpotifyUI();
+            renderSpotifySettingsList();
+        });
+        $('btnEditSpotifyQuick').addEventListener('click', () => openSettings('music'));
+
+        // Settings Spotify
+        $('btnSettingsPasteSpotify').addEventListener('click', () => readClipboardSafe($('inSpotifyUrl')));
+        $('btnAddSpotifyItem').addEventListener('click', () => {
+            const res = addSpotifyFromText($('inSpotifyUrl').value, $('inSpotifyLabel').value);
+            if (!res.ok) showToast(res.msg);
+            else { $('inSpotifyUrl').value = ''; $('inSpotifyLabel').value = ''; }
+        });
+        $('selSpotifyHeight').addEventListener('change', e => { cfg.spotifyHeight = Number(e.target.value); saveCfg(); renderSpotifyUI(); });
+        $('selSpotifyTheme').addEventListener('change', e => { cfg.spotifyTheme = Number(e.target.value); saveCfg(); renderSpotifyUI(); });
+        $('tgSpotifyAutoRotate').addEventListener('change', e => { cfg.spotifyAutoRotate = e.target.checked; saveCfg(); });
+        $('inNctUrl').addEventListener('change', e => { cfg.nctUrl = e.target.value.trim() || 'https://www.nhaccuatui.com/'; saveCfg(); renderSpotifyUI(); });
+
+        document.querySelectorAll('.mmode-btn').forEach(b => b.addEventListener('click', () => { cfg.musicMode = b.dataset.mmode; saveCfg(); renderMusicMode(); }));
+
+        // MP3 Offline
+        $('inMp3Files').addEventListener('change', e => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length || !idb) return;
+            const tx = idb.transaction('tracks', 'readwrite');
+            const store = tx.objectStore('tracks');
+            files.forEach(f => store.add({ name: f.name.replace(/\.[^.]+$/, ''), blob: f }));
+            tx.oncomplete = () => {
+                loadMp3FromIDB().then(() => {
+                    cfg.musicMode = 'local_mp3'; saveCfg(); renderMusicMode();
+                    showToast(`Đã lưu ${files.length} tệp MP3 offline!`);
+                });
+            };
+        });
+        $('btnMp3Play').addEventListener('click', () => {
+            const a = $('localAudioEl');
+            if (!mp3List.length) { showToast('Hãy thêm tệp MP3 trong Cài đặt → Nhạc'); return; }
+            if (!a.src) playMp3At(0);
+            else if (a.paused) { a.play(); $('btnMp3Play').textContent = '⏸'; }
+            else { a.pause(); $('btnMp3Play').textContent = '▶'; }
+        });
+        $('btnMp3Next').addEventListener('click', () => playMp3At(mp3Index + 1));
+        $('localAudioEl').addEventListener('timeupdate', e => {
+            const a = e.target;
+            $('mp3Progress').style.width = a.duration ? `${(a.currentTime / a.duration) * 100}%` : '0%';
+        });
+        $('localAudioEl').addEventListener('ended', () => playMp3At(mp3Index + 1));
+        $('selMp3Clip').addEventListener('change', e => { cfg.mp3ClipSec = Number(e.target.value); saveCfg(); });
+        $('btnClearMp3').addEventListener('click', () => {
+            if (!idb) return;
+            const tx = idb.transaction('tracks', 'readwrite');
+            tx.objectStore('tracks').clear();
+            tx.oncomplete = () => { mp3List = []; $('mp3CountLabel').textContent = '0 tệp đã lưu'; $('mp3TrackName').textContent = 'Chưa chọn tệp MP3'; showToast('Đã xóa kho MP3'); };
+        });
+
+        // YouTube Fallback
+        $('btnSaveYtFallback').addEventListener('click', () => {
+            cfg.ytFallbackUrl = $('inYtFallbackUrl').value.trim();
+            cfg.ytClipSec = Number($('selYtClip').value);
+            cfg.musicMode = 'youtube';
+            saveCfg();
+            renderMusicMode();
+        });
+
+        // Event Inputs
+        $('inTitle').addEventListener('input', e => { cfg.title = e.target.value; saveCfg(); applyAll(); });
+        $('inSubtitle').addEventListener('input', e => { cfg.subtitle = e.target.value; saveCfg(); applyAll(); });
+        $('inTargetDate').addEventListener('change', e => { cfg.targetDate = e.target.value; saveCfg(); applyAll(); });
+        $('inStartDate').addEventListener('change', e => { cfg.startDate = e.target.value; saveCfg(); applyAll(); });
+        $('inCompleteMsg').addEventListener('input', e => { cfg.completeMsg = e.target.value; saveCfg(); });
+        document.querySelectorAll('.preset-date').forEach(b => b.addEventListener('click', () => {
+            cfg.targetDate = b.dataset.date; $('inTargetDate').value = cfg.targetDate; saveCfg(); applyAll();
+        }));
+
+        // Visual Inputs
+        document.querySelectorAll('.bg-btn').forEach(b => b.addEventListener('click', () => { cfg.bgPreset = b.dataset.bg; saveCfg(); applyAll(); }));
+        document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => { cfg.theme = b.dataset.theme; saveCfg(); applyAll(); }));
+        document.querySelectorAll('.layout-btn').forEach(b => b.addEventListener('click', () => { cfg.layout = b.dataset.layout; saveCfg(); applyAll(); }));
+        $('inOverlay').addEventListener('input', e => { cfg.overlayOpacity = Number(e.target.value); saveCfg(); applyAll(); });
+        $('tgSeconds').addEventListener('change', e => { cfg.showSeconds = e.target.checked; saveCfg(); applyAll(); });
+        $('tgProgress').addEventListener('change', e => { cfg.showProgress = e.target.checked; saveCfg(); applyAll(); });
+        $('tgShowSpotifyInWidget').addEventListener('change', e => { cfg.showSpotifyInWidget = e.target.checked; saveCfg(); applyAll(); });
+        $('tgKenBurns').addEventListener('change', e => { cfg.kenBurns = e.target.checked; saveCfg(); applyAll(); });
+        $('tgPetals').addEventListener('change', e => { cfg.layerPetals = e.target.checked; saveCfg(); });
+        $('tgFireworks').addEventListener('change', e => { cfg.layerFireworks = e.target.checked; saveCfg(); });
+        $('tgLanterns').addEventListener('change', e => { cfg.layerLanterns = e.target.checked; saveCfg(); applyAll(); });
+        $('tgSwallows').addEventListener('change', e => { cfg.layerSwallows = e.target.checked; saveCfg(); });
+
+        // Upload GIF / Ảnh
+        $('inMediaFile').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            if (f.size > 3.5 * 1024 * 1024) {
+                if (sessionBlobUrl) URL.revokeObjectURL(sessionBlobUrl);
+                sessionBlobUrl = URL.createObjectURL(f);
+                cfg.mediaDataUrl = null;
+                applyAll();
+                showToast('Ảnh/GIF >3.5MB đang chạy mượt trong phiên này.');
+                return;
+            }
+            const r = new FileReader();
+            r.onload = ev => { sessionBlobUrl = null; cfg.mediaDataUrl = ev.target.result; cfg.mediaUrl = ''; saveCfg(); applyAll(); showToast('Đã cập nhật ảnh / GIF động!'); };
+            r.readAsDataURL(f);
+        });
+        $('btnApplyMediaUrl').addEventListener('click', () => {
+            const u = $('inMediaUrl').value.trim();
+            if (!u) return;
+            sessionBlobUrl = null; cfg.mediaDataUrl = null; cfg.mediaUrl = u; saveCfg(); applyAll(); showToast('Đã áp dụng ảnh từ link!');
+        });
+        $('btnClearMedia').addEventListener('click', () => {
+            if (sessionBlobUrl) URL.revokeObjectURL(sessionBlobUrl);
+            sessionBlobUrl = null; cfg.mediaDataUrl = null; cfg.mediaUrl = ''; saveCfg(); applyAll();
+        });
+
+        // Export JSON / Import JSON / Baked HTML / Reset
+        $('btnDownloadBaked').addEventListener('click', downloadBakedHtml);
+        $('btnExportJson').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'tet2027_widget_backup.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Đã xuất file JSON sao lưu!');
+        });
+        $('inImportJson').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    cfg = { ...DEFAULT_CFG, ...parsed };
+                    saveCfg(); syncInputs(); renderSpotifyUI(); applyAll();
+                    showToast('Đã khôi phục cài đặt từ JSON!');
+                } catch { showToast('Tệp JSON không hợp lệ.'); }
+            };
+            r.readAsText(f);
+        });
+        $('btnResetDefaults').addEventListener('click', () => {
+            cfg = { ...DEFAULT_CFG };
+            saveCfg(); syncInputs(); renderSpotifyUI(); applyAll();
+            showToast('Đã đặt lại mặc định');
+        });
+
+        /* =========================================================
+           KHỞI CHẠY TRỰC TIẾP VÀO WIDGET (KHÔNG CÒN MÀN CHÀO)
+        ========================================================== */
+        window.onload = function () {
+            openIDB();
+            pickInitialSpotifyIndex();
+            applyAll();
+            renderSpotifyUI();
+            if (cfg.layerFireworks) {
+                spawnFw(cw * 0.25, ch * 0.22);
+                setTimeout(() => spawnFw(cw * 0.75, ch * 0.18), 320);
+            }
+            requestAnimationFrame(animateFx);
+            setInterval(updateCountdown, 1000);
+        };
+    </script>
+</body>
+</html>
